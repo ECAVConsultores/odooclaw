@@ -1,0 +1,31 @@
+name: CI
+
+# Este repo no verificaba NADA en un PR, y esa ausencia ya costo un deploy de
+# produccion: el 2026-08-26 el de `ownit` murio con exit 255 y "Failed to load
+# registry" por UNA LINEA del manifest de `l10n_einvoice_py` —un data file que
+# referenciaba un XML ID definido despues— y el PR que la introdujo no tuvo un
+# solo check.
+#
+# El lint vive en `ecav_devops` y se invoca por ref, no se copia: son ~30 repos
+# de modulos, y treinta copias de la misma lista es justo la clase de bug que
+# mas caro salio este mes.
+#
+# NO REEMPLAZA a `ecav/odoo-validation`, que instala el modulo de verdad y ve
+# cosas que ningun lint ve. Corre en segundos sin Odoo ni Postgres, y por eso se
+# puede tener HOY en un repo que no tenia nada.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    name: Manifest Odoo (orden de `data`)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ECAVConsultores/ecav_devops/.github/actions/lint-manifest-odoo@17.0
