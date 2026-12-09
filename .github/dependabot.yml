@@ -1,0 +1,23 @@
+# Dependabot: security updates only (ticket 2.457).
+#
+# `open-pull-requests-limit: 0` is the documented way to keep security updates
+# and exclude version updates for an ecosystem. Security-update PRs are grouped
+# per ecosystem so one advisory wave opens one PR, not many. Repository-level
+# "Dependabot alerts" and "Dependabot security updates" are settings, not part
+# of this file, and must be enabled for the PRs to appear.
+version: 2
+updates:
+  - package-ecosystem: "gomod"
+    directory: "/odooclaw"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Security updates only: 0 disables version-update PRs for this ecosystem.
+    open-pull-requests-limit: 0
+    groups:
+      gomod-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
